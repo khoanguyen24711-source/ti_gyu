@@ -1,0 +1,26 @@
+ -- AK.GUI 超コンパクト版
+local P,U,W=game.Players.LocalPlayer,game:GetService("UserInputService"),game:GetService("Workspace")
+local C=P.Character or P.CharacterAdded:Wait()
+local H=C:WaitForChild("HumanoidRootPart")
+local parts={}
+local SG=Instance.new("ScreenGui",P.PlayerGui);SG.ResetOnSpawn=false
+local F=Instance.new("Frame",SG);F.Size=UDim2.new(0,180,0,160);F.Position=UDim2.new(0,10,0,10);F.BackgroundColor3=Color3.fromRGB(30,30,40)
+Instance.new("UICorner",F);Instance.new("UIStroke",F).Color=Color3.fromRGB(80,80,120)
+local B=Instance.new("Frame",F);B.Size=UDim2.new(1,-20,1,-60);B.Position=UDim2.new(0,10,0,30);B.BackgroundTransparency=1
+Instance.new("UIListLayout",B).Padding=UDim.new(0,6)
+local function mkBtn(t,c)local b=Instance.new("TextButton");b.Size=UDim2.new(1,0,0,28);b.BackgroundColor3=c;b.Text=t;b.Font=Enum.Font.Gotham;b.TextSize=12;b.Parent=B;Instance.new("UICorner",b);return b end
+local Spawn=mkBtn("Spawn",Color3.fromRGB(0,180,60))
+local Clear=mkBtn("Clear",Color3.fromRGB(220,60,60))
+Spawn.MouseButton1Click:Connect(function()
+local p=Instance.new("Part");p.Size=Vector3.new(2,2,2);p.Position=H.Position+H.CFrame.LookVector*5;p.Anchored=true;p.Color=Color3.fromRGB(255,200,0);p.Parent=W;table.insert(parts,p)
+end)
+Clear.MouseButton1Click:Connect(function()
+for _,p in pairs(parts) do if p then p:Destroy() end end;parts={}
+end)
+local hidden,pinned=false,false
+local TB=Instance.new("TextButton",F);TB.Size=UDim2.new(0.5,-4,0,20);TB.Position=UDim2.new(0,10,1,-25);TB.Text="Hide";TB.Font=Enum.Font.Gotham;TB.TextSize=10;TB.BackgroundColor3=Color3.fromRGB(60,60,80);Instance.new("UICorner",TB)
+local PB=Instance.new("TextButton",F);PB.Size=UDim2.new(0.5,-4,0,20);PB.Position=UDim2.new(0.5,0,1,-25);PB.Text="Pin";PB.Font=Enum.Font.Gotham;PB.TextSize=10;PB.BackgroundColor3=Color3.fromRGB(160,100,220);Instance.new("UICorner",PB)
+TB.MouseButton1Click:Connect(function() hidden=not hidden;B.Visible=not hidden;TB.Text=hidden and"Show"or"Hide" end)
+PB.MouseButton1Click:Connect(function() pinned=not pinned;PB.Text=pinned and"Pinned"or"Pin" end)
+local d,di,ds,sp
+local function upd(i)local delta=i.Position-ds;F.Position=UDim2.new(sp.X.Scale,sp.X.Offset+delta.X,sp.Y.Scale,sp.Y.O
